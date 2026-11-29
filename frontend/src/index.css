@@ -148,3 +148,28 @@ button:disabled {
   opacity: .55;
   cursor: not-allowed;
 }
+
+/* End-of-ride dashboard */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  flex: 1 1 90px;
+  min-width: 90px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--cream);
+  text-align: center;
+}
+
+.stat p {
+  margin: 4px 0;
+}
+
+.ride-chart {
+  position: relative;
+  height: 260px;
+}

@@ -25,7 +25,7 @@ function App() {
 
       <main className="main">
         {page === 'home' && <HomePage goTo={setPage} />}
-        {page === 'play' && <PlayPage />}
+        {page === 'play' && <PlayPage goTo={setPage} />}
         {page === 'sensors' && <SensorsPage />}
         {page === 'record' && <RecordPage />}
         {page === 'survey' && <QuestionnairePage/>}

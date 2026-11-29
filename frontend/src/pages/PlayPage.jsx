@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import HorseScene from '../components/HorseScene.jsx'
+import GameResults from '../components/GameResults.jsx'
 import { askForSensorPermission, startSensors } from '../sensors.js'
 import { MOVE_NAMES, STORY } from '../story.js'
 import { HOLD_TIME, STEADY_TIME, calibrate, getTilt, isStill } from '../tilt.js'
@@ -38,7 +39,7 @@ function round1(num) {
 }
 
 
-function PlayPage() {
+function PlayPage({ goTo }) {
   // which part of the story we are on: -1 = not started, 6 = finished
   const [partNumber, setPartNumber] = useState(-1)
   const [message, setMessage] = useState('Press Start to begin the ride.')
@@ -381,20 +382,18 @@ return (
         )}
 
         <p>{message}</p>
-
-        {isFinished && result && (
-          <div>
-            <p className="success">You finished the ride in {result.total_seconds} seconds!</p>
-            <p>
-              False triggers: {result.false_triggers}; Wrong buttons: {result.wrong_buttons}
-            </p>
-            <p>{saveMessage}</p>
-          </div>
-        )}
-
-        {!isPlaying && <button onClick={startGame}>{isFinished ? 'Play again' : 'Start'}</button>}
+        {!isPlaying && !result && <button onClick={startGame}>Start</button>}
       </div>
 
+      {isFinished && result && (
+        <GameResults
+          result={result}
+          partNames={STORY.map((part, index) => `${index + 1}. ${part.place}`)}
+          saveMessage={saveMessage}
+          onPlayAgain={startGame}
+          onSurvey={() => goTo('survey')}
+        />
+      )}
       <div className="card">
         <h3>Play with your phone</h3>
         <button onClick={turnOnSensors} disabled={sensorsOn}>
