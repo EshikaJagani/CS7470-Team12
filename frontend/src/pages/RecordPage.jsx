@@ -47,11 +47,22 @@ function RecordPage() {
   const [message, setMessage] = useState('Choose a label and press Start.')
 
   // all readings of this recording.. ref bcoz pushing 60 times a sec into state would redraw like crazy
+  // adding a beep sound at the end of timer so that players can know when to take phone out of their pockets
   const readingsRef = useRef([])
   const stopSensorsRef = useRef(null)
   const timerRef = useRef(null)
+  const soundRef = useRef(null)
 
   async function startRecording() {
+    // getting the beep ready right when start is tapped..
+    // iphones only allow sound if it was turned on by a tap, so cant make it later inside the timer
+    // ref: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext
+    // ref: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
+    // ref: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode
+    // ref: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate
+    if (soundRef.current === null) soundRef.current = new AudioContext()
+    soundRef.current.resume()
+
     // no empty code allowed
     if (participant.trim() === '') {
       setMessage('Please type a participant code like P01 (not your real name).')
@@ -86,9 +97,24 @@ function RecordPage() {
       left = left - 1
       setSecondsLeft(left)
       if (left <= 0) {
+        // adding the ding here.. 
+        playBeep()
         stopRecording()
       }
     }, 1000)
+  }
+
+  // adding a simple beep which has a high tone for 1 sec n then it stops by itself
+  function playBeep() {
+    const sound = soundRef.current
+    if (sound === null) return
+    const tone = sound.createOscillator()
+    tone.frequency.value = 880 // high pitch so it is easy to hear even from the pocket
+    tone.connect(sound.destination)
+    tone.start()
+    tone.stop(sound.currentTime + 1)
+    // n a buzz too on android phones as iphones just ignore this line no err
+    if (navigator.vibrate) navigator.vibrate(500)
   }
 
   function stopRecording() {
