@@ -10,6 +10,9 @@ dist/
 # venv/
 __pycache__/
 
+# holds secret keys
+.env
+
 
 
 # big data files (Rohan, we need to download this individually)
