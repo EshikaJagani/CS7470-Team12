@@ -1,5 +1,3 @@
-/* MotionQuest theme - made by Jason */
-/* colors we use everywhere */
 :root {
   --dark-blue: #1f2a44;
   --gold: #f2b544;
@@ -13,7 +11,6 @@ body {
   background-color: var(--cream);
   color: var(--text);
 }
-/* top bar */
 .header {
   background-color: var(--dark-blue);
   color: white;
@@ -29,13 +26,11 @@ body {
   border: 1px solid white;
   margin-right: 6px;
 }
-/* the middle of the page */
 .main {
   padding: 16px;
   max-width: 700px;
   margin: 0 auto;
 }
-/* all buttons */
 button {
   background-color: var(--gold);
   color: var(--dark-blue);
@@ -55,7 +50,6 @@ button:disabled {
   color: #666666;
   cursor: default;
 }
-/* a white box with rounded corners */
 .card {
   background-color: white;
   border-radius: 12px;
@@ -63,15 +57,119 @@ button:disabled {
   margin-bottom: 16px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-/* green text for good news */
 .success {
   color: var(--green);
   font-weight: bold;
 }
-/* bottom bar */
 .footer {
   text-align: center;
   padding: 16px;
   color: #777777;
   font-size: 14px;
+}
+
+
+/* big number for the step counter n the record countdown */
+.big-number {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+/* hold bar for feedback A: fills up while you hold a tilt */
+.hold-bar {
+  height: 12px;
+  background-color: #eeeeee;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.hold-fill {
+  height: 100%;
+  background-color: var(--green);
+}
+
+.survey-page .survey-fields,
+.survey-page .question {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.survey-page .question {
+  margin-block: 1rem;
+  padding-block-end: .75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.survey-page .likert {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-block-start: .5rem;
+}
+
+.survey-page .likert-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  background: white;
+  color: var(--dark-blue);
+}
+
+.survey-page .likert-button.chosen {
+  background: var(--dark-blue);
+  color: white;
+}
+
+.survey-page .slider,
+.survey-page .comment {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: .5rem 0;
+}
+
+.survey-page .slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: .875rem;
+}
+
+.survey-page .comment {
+  font-size: 16px;
+}
+
+.survey-page button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* End-of-ride dashboard */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat {
+  flex: 1 1 90px;
+  min-width: 90px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: var(--cream);
+  text-align: center;
+}
+
+.stat p {
+  margin: 4px 0;
+}
+
+.ride-chart {
+  position: relative;
+  height: 260px;
 }
