@@ -173,3 +173,19 @@ button:disabled {
   position: relative;
   height: 260px;
 }
+
+.main--big-screen {
+  max-width: 1100px;
+}
+
+.big-screen-pairing label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.big-screen-pairing input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+}
