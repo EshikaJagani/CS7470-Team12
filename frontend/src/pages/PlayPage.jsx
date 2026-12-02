@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import HorseScene from '../components/HorseScene.jsx'
+import { BigScreenBroadcast } from '../components/BigScreen.jsx'
 import GameResults from '../components/GameResults.jsx'
 import { askForSensorPermission, startSensors } from '../sensors.js'
 import { MOVE_NAMES, STORY } from '../story.js'
@@ -39,7 +40,7 @@ function round1(num) {
 }
 
 
-function PlayPage({ goTo }) {
+function PlayPage({ goTo, controllerRoom }) {
   // which part of the story we are on: -1 = not started, 6 = finished
   const [partNumber, setPartNumber] = useState(-1)
   const [message, setMessage] = useState('Press Start to begin the ride.')
@@ -354,11 +355,17 @@ function PlayPage({ goTo }) {
 return (
     <div>
       <h2>Play</h2>
+      <BigScreenBroadcast
+        room={controllerRoom}
+        partNumber={partNumber}
+        lean={lean}
+        jumping={jumping}
+        message={message}
+      />
       <p>
         Player: <b>{participant || 'not set (go to Home)'}</b> · Feedback:{' '}
         <b>{feedback === 'continuous' ? 'A - continuous' : 'B - success only'}</b>
       </p>
-
       <div className="card">
         <HorseScene lean={lean} jumping={jumping} />
         {part && (
