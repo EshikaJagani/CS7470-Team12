@@ -18,4 +18,5 @@ export const POCKET_STORY = [
   { place: 'The open field', text: 'Jog across the field!', activity: 'jog', seconds: 8 },
   { place: 'The hill', text: 'Climb up the stairs (or skip if there are none).', activity: 'upstairs', seconds: 6, canSkip: true },
   { place: 'The way home', text: 'Walk back home.', activity: 'walk', seconds: 10 },
+  
 ]
