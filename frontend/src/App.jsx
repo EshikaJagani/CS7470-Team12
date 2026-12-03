@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import HomePage from './pages/HomePage.jsx'
 import PlayPage from './pages/PlayPage.jsx'
+import PocketPage from './pages/PocketPage.jsx'
 import SensorsPage from './pages/SensorsPage.jsx'
 import RecordPage from './pages/RecordPage.jsx'
 import QuestionnairePage from './pages/QuestionnairePage.jsx'
@@ -17,6 +18,7 @@ function App() {
         <nav className="nav">
           <button onClick={() => setPage('home')}>Home</button>
           <button onClick={() => setPage('play')}>Play</button>
+          <button onClick={() => setPage('pocket')}>Pocket</button>
           <button onClick={() => setPage('sensors')}>Sensors</button>
           <button onClick={() => setPage('record')}>Record</button>
           <button onClick={() => setPage('survey')}>Survey</button>
@@ -26,6 +28,7 @@ function App() {
       <main className="main">
         {page === 'home' && <HomePage goTo={setPage} />}
         {page === 'play' && <PlayPage goTo={setPage} />}
+        {page === 'pocket' && <PocketPage goTo={setPage} />}
         {page === 'sensors' && <SensorsPage />}
         {page === 'record' && <RecordPage />}
         {page === 'survey' && <QuestionnairePage/>}

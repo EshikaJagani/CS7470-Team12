@@ -21,7 +21,8 @@ function HomePage({ goTo }) {
       <div className="card">
         <h2>Welcome to MotionQuest</h2>
         <p>Guide your horse through the hills by tilting your phone, or by walking with it in your pocket.</p>
-        <button onClick={() => goTo('play')}>Start playing</button>
+        <button onClick={() => goTo('play')}>Play with the phone in hand</button>
+        <button onClick={() => goTo('pocket')}>Play with the phone in pocket</button>
       </div>
 
       <div className="card">
