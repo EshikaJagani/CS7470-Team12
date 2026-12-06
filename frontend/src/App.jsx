@@ -1,5 +1,6 @@
 // using the same default code and customizing it
 import { useState } from 'react'
+import BigScreen from './components/BigScreen.jsx'
 import HomePage from './pages/HomePage.jsx'
 import PlayPage from './pages/PlayPage.jsx'
 import PocketPage from './pages/PocketPage.jsx'
@@ -7,9 +8,15 @@ import SensorsPage from './pages/SensorsPage.jsx'
 import RecordPage from './pages/RecordPage.jsx'
 import QuestionnairePage from './pages/QuestionnairePage.jsx'
 
+function readControllerRoom() {
+  const room = new URLSearchParams(window.location.search).get('controller')
+  const roomPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
+  return room && roomPattern.test(room) ? room.toLowerCase() : null
+}
+
 function App() {
-  // this is representing which page is showing right now: 'home', 'play' or 'sensors' or 'record'
-  const [page, setPage] = useState('home')
+  const [controllerRoom] = useState(readControllerRoom)
+  const [page, setPage] = useState(() => (controllerRoom ? 'play' : 'home'))
 
   return (
     <div className="app">
@@ -19,19 +26,21 @@ function App() {
           <button onClick={() => setPage('home')}>Home</button>
           <button onClick={() => setPage('play')}>Play</button>
           <button onClick={() => setPage('pocket')}>Pocket</button>
+          <button onClick={() => setPage('big-screen')}>Big screen</button>
           <button onClick={() => setPage('sensors')}>Sensors</button>
           <button onClick={() => setPage('record')}>Record</button>
           <button onClick={() => setPage('survey')}>Survey</button>
         </nav>
       </header>
 
-      <main className="main">
+      <main className={page === 'big-screen' ? 'main main--big-screen' : 'main'}>
         {page === 'home' && <HomePage goTo={setPage} />}
-        {page === 'play' && <PlayPage goTo={setPage} />}
+        {page === 'play' && <PlayPage goTo={setPage} controllerRoom={controllerRoom} />}
         {page === 'pocket' && <PocketPage goTo={setPage} />}
+        {page === 'big-screen' && <BigScreen />}
         {page === 'sensors' && <SensorsPage />}
         {page === 'record' && <RecordPage />}
-        {page === 'survey' && <QuestionnairePage/>}
+        {page === 'survey' && <QuestionnairePage />}
       </main>
 
       <footer className="footer">CS 7470 - Team 12</footer>
@@ -40,9 +49,6 @@ function App() {
 }
 
 export default App
-
-
-
 
 // commenting React's default code
 /*
