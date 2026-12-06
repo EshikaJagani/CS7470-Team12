@@ -112,9 +112,9 @@ if not ses.empty:
 
 # Calculating the amount of users then storing the data in variables
 # print(dev["device"].value_counts())
-total_count = 22
-android_count = 4
-ios_count = 10
+TOTAL_COUNT = 22
+ANDROID_COUNT = 4
+IOS_COUNT = 10
 
 hand_ses = ses[
     (ses["mode"] == "hand") &
@@ -187,3 +187,6 @@ summary = pd.DataFrame(results)
 
 print("\nHand-mode A vs B results:")
 print(summary.round(3).to_string(index=False))
+
+
+
