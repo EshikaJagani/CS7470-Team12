@@ -1,3 +1,30 @@
+/*
+ * Phone-controlled big-screen mode — implementation references
+ *
+ * Supabase Realtime Broadcast and channel cleanup
+ * https://supabase.com/docs/guides/realtime/broadcast
+ * https://supabase.com/docs/reference/javascript/removechannel
+ *
+ * React effects, refs, memoized snapshots, and view state
+ * https://react.dev/reference/react/useEffect
+ * https://react.dev/reference/react/useRef
+ * https://react.dev/reference/react/useMemo
+ * https://react.dev/reference/react/useState
+ *
+ * Room IDs, pairing URLs, and copying the phone link
+ * https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID
+ * https://developer.mozilla.org/en-US/docs/Web/API/URL
+ * https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
+ * https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
+ *
+ * Broadcast timing and connection timeout
+ * https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
+ * https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+ *
+ * Existing phone motion input used by the controller
+ * https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent
+ * https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent
+ */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import HorseScene from './HorseScene.jsx'
 import { MOVE_NAMES, STORY } from '../story.js'

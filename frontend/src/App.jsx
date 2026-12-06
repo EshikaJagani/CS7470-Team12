@@ -3,6 +3,7 @@ import { useState } from 'react'
 import BigScreen from './components/BigScreen.jsx'
 import HomePage from './pages/HomePage.jsx'
 import PlayPage from './pages/PlayPage.jsx'
+import PocketPage from './pages/PocketPage.jsx'
 import SensorsPage from './pages/SensorsPage.jsx'
 import RecordPage from './pages/RecordPage.jsx'
 import QuestionnairePage from './pages/QuestionnairePage.jsx'
@@ -24,6 +25,7 @@ function App() {
         <nav className="nav">
           <button onClick={() => setPage('home')}>Home</button>
           <button onClick={() => setPage('play')}>Play</button>
+          <button onClick={() => setPage('pocket')}>Pocket</button>
           <button onClick={() => setPage('big-screen')}>Big screen</button>
           <button onClick={() => setPage('sensors')}>Sensors</button>
           <button onClick={() => setPage('record')}>Record</button>
@@ -34,6 +36,7 @@ function App() {
       <main className={page === 'big-screen' ? 'main main--big-screen' : 'main'}>
         {page === 'home' && <HomePage goTo={setPage} />}
         {page === 'play' && <PlayPage goTo={setPage} controllerRoom={controllerRoom} />}
+        {page === 'pocket' && <PocketPage goTo={setPage} />}
         {page === 'big-screen' && <BigScreen />}
         {page === 'sensors' && <SensorsPage />}
         {page === 'record' && <RecordPage />}
