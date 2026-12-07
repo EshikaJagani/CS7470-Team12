@@ -13,10 +13,10 @@ export const ACTIVITY_NAMES = {
 }
 
 export const POCKET_STORY = [
-  { place: 'The stable path', text: 'Walk with your horse to the stable.', activity: 'walk', seconds: 5 },
+  { place: 'The stable path', text: 'Walk with your horse to the stable.', activity: 'walk', seconds: 5, accepts: ['walk', 'upstairs', 'downstairs'] },
   { place: 'The river', text: 'Stand still so your horse can drink.', activity: 'still', seconds: 5 },
   { place: 'The open field', text: 'Jog across the field!', activity: 'jog', seconds: 5 },
-  { place: 'The hill', text: 'Climb up the stairs (or skip if there are none).', activity: 'upstairs', seconds: 5, canSkip: true },
-  { place: 'The way home', text: 'Walk back home.', activity: 'walk', seconds: 5 },
+  { place: 'The hill', text: 'Climb up the stairs (or skip if there are none).', activity: 'upstairs', seconds: 5, canSkip: true, accepts: ['upstairs', 'downstairs'] },
+  { place: 'The way home', text: 'Walk back home.', activity: 'walk', seconds: 5, accepts: ['walk', 'upstairs', 'downstairs'] },
   
 ]
