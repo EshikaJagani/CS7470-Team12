@@ -215,7 +215,15 @@ function PocketPage({ goTo }) {
         setTimeout(() => setJumping(false), 300)
         }
 
-      if (prediction.activity === wanted && prediction.confidence >= 0.5) {
+      // if (prediction.activity === wanted && prediction.confidence >= 0.5) {
+      // our model mixes up walking n stairs on new phones (M4: walk F1 0.35), so for walking parts
+      // any "on foot" activity counts.. we add up the chances of all the accepted activities
+      const accepts = POCKET_STORY[number].accepts || [wanted]
+      let chance = 0
+      for (const name of accepts) {
+        chance = chance + (prediction.chances[name] || 0)
+      }
+      if (chance >= 0.5) {
         progressRef.current = progressRef.current + 1
         setProgress(progressRef.current)
         if (progressRef.current >= POCKET_STORY[number].seconds) {
