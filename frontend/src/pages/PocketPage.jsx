@@ -10,6 +10,8 @@ import { ACTIVITY_NAMES, POCKET_STORY } from '../pocketStory.js'
 import { askForSensorPermission, startSensors } from '../sensors.js'
 import { getDeviceType, getFeedbackStyle, getParticipant, saveGameSession } from '../session.js'
 import { addReading, createStepCounter } from '../stepCounter.js'
+import { BigScreenBroadcast } from '../components/BigScreen.jsx'
+
 
 /* now how we planned to approach this is:
 - first turn on sensors -> then press Start -> in 5 sec we will put the phone in pocket -> n then quest starts
@@ -49,7 +51,7 @@ function say(text) {
   window.speechSynthesis.speak(new SpeechSynthesisUtterance(text))
 }
 
-function PocketPage({ goTo }) {
+function PocketPage({ goTo, controllerRoom }) {
   const [sensorsOn, setSensorsOn] = useState(false)
   // -1 = not started, 0..4 = playing, 5 = finished
   const [partNumber, setPartNumber] = useState(-1)
@@ -323,7 +325,17 @@ function PocketPage({ goTo }) {
         )}
         {!sensorsOn && <button onClick={turnOnSensors}>Turn on sensors</button>}
       </div>
-
+      {/* Anish: Added big screen support for pocket mode.
+          Sends the current quest activity and progress from the phone to the laptop. */}
+      <BigScreenBroadcast
+        room={controllerRoom}
+        mode="pocket"
+        partNumber={partNumber}
+        lean={0}
+        jumping={jumping}
+        message={message}
+        progress={progress}
+      />
       {result && (
         <GameResults
         result={result}

@@ -28,6 +28,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import HorseScene from './HorseScene.jsx'
 import { MOVE_NAMES, STORY } from '../story.js'
+import { ACTIVITY_NAMES, POCKET_STORY } from '../pocketStory.js'
 import { supabase } from '../supabase.js'
 const EVENT = 'ride-state'
 function roomChannel(room) {
@@ -66,10 +67,10 @@ function pairingLink(room) {
   return url.href
 }
 
-export function BigScreenBroadcast({ room, partNumber, lean, jumping, message }) {
+export function BigScreenBroadcast({ room, partNumber, lean, jumping, message, mode = 'hand', progress = 0 }) {
   const snapshot = useMemo(
-    () => ({ partNumber, lean, jumping, message }),
-    [partNumber, lean, jumping, message],
+    () => ({ partNumber, lean, jumping, message, mode, progress }),
+    [partNumber, lean, jumping, message, mode, progress],
   )
   const latest = useRef(snapshot)
   const [status, setStatus] = useState('Connecting to viewing screen…')
@@ -120,7 +121,10 @@ export default function BigScreen() {
   const [status, setStatus] = useState('Connecting to the room…')
   const [copyStatus, setCopyStatus] = useState('')
   const link = pairingLink(room)
+  const isPocket = snapshot?.mode === 'pocket'
+  const story = isPocket ? POCKET_STORY : STORY
   const part = snapshot ? STORY[snapshot.partNumber] : null
+  
 
   useEffect(() => {
     if (!supabase) return
@@ -135,8 +139,9 @@ export default function BigScreen() {
           if (
             !payload ||
             !Number.isInteger(payload.partNumber) ||
+            (payload.mode !== 'hand' && payload.mode !== 'pocket') ||
             payload.partNumber < -1 ||
-            payload.partNumber > STORY.length ||
+            payload.partNumber > (payload.mode === 'pocket' ? POCKET_STORY.length : STORY.length) ||
             !Number.isFinite(payload.lean) ||
             typeof payload.jumping !== 'boolean' ||
             typeof payload.message !== 'string'
@@ -146,14 +151,14 @@ export default function BigScreen() {
           setStatus('Receiving game updates')
           window.clearTimeout(disconnectTimer)
           disconnectTimer = window.setTimeout(() => {
-            setStatus('Updates paused. Reopen Play on the phone to reconnect.')
+            setStatus('Updates paused. Reopen Play or Pocket on the phone to reconnect.')
           }, 2500)
         })
         .subscribe(state => {
           if (!active) return
           setStatus(
             state === 'SUBSCRIBED'
-              ? 'Waiting for the phone to open Play…'
+              ? 'Waiting for the phone to open Play or Pocket…'
               : 'Reconnecting to the room…',
           )
         })
@@ -197,9 +202,11 @@ export default function BigScreen() {
 
       {part && (
         <>
-          <h3>Part {snapshot.partNumber + 1} of {STORY.length} · {part.place}</h3>
+          <h3>Part {snapshot.partNumber + 1} of {story.length} · {part.place}</h3>
           <p>{part.text}</p>
-          <p><strong>{MOVE_NAMES[part.move]}</strong></p>
+          <p><strong>
+            {isPocket ? `${ACTIVITY_NAMES[part.activity]} (${snapshot.progress} of ${part.seconds} sec)` : MOVE_NAMES[part.move]}
+          </strong></p>
         </>
       )}
 

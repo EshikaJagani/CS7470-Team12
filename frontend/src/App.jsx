@@ -36,7 +36,7 @@ function App() {
       <main className={page === 'big-screen' ? 'main main--big-screen' : 'main'}>
         {page === 'home' && <HomePage goTo={setPage} />}
         {page === 'play' && <PlayPage goTo={setPage} controllerRoom={controllerRoom} />}
-        {page === 'pocket' && <PocketPage goTo={setPage} />}
+        {page === 'pocket' && <PocketPage goTo={setPage} controllerRoom={controllerRoom} />}
         {page === 'big-screen' && <BigScreen />}
         {page === 'sensors' && <SensorsPage />}
         {page === 'record' && <RecordPage />}
