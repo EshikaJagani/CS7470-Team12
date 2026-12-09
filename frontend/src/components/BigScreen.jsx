@@ -123,7 +123,7 @@ export default function BigScreen() {
   const link = pairingLink(room)
   const isPocket = snapshot?.mode === 'pocket'
   const story = isPocket ? POCKET_STORY : STORY
-  const part = snapshot ? STORY[snapshot.partNumber] : null
+  const part = snapshot ? story [snapshot.partNumber] : null
   
 
   useEffect(() => {
