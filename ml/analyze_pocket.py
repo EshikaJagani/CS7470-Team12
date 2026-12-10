@@ -2,12 +2,6 @@
 # first need to run python download_recordings.py to get the latest sessions and questionnaires
 # then this file python analyze_pocket.py
 
-# tasks to do
-# jott down all the points to cover n  think what is missing.. -done
-# clean the code n remove unwatned print n test code, comments, extra spaces n enters, bla bla bla -doen
-# rem trial charts..
-# check for weird typos - done
-# once all done add ref links from all doc tabs - done
 
 '''
 what i will be including here:
@@ -40,6 +34,13 @@ ACCEPTS = {
 
 # first pocket rides
 rides = pd.read_csv('data/study/game_sessions.csv')
+
+# i just realized that the first pocket rides which were around dec 7 were just us recording the game for demo so we need skip everything before the ones started
+# created_at is in utc.. need to consider frpm S04 on 2026-12-09
+demo_reco = '2026-12-08'
+before = len(rides)
+rides = rides[rides['created_at'] >= demo_reco]
+print('Removed', before - len(rides), 'testing rides')
 
 rides = rides[rides['mode'] == 'pocket']
 if len(rides) == 0:
@@ -88,6 +89,8 @@ print(pd.crosstab(predictions['wanted'], predictions['said']).to_string())
 # pocket questionnaires
 answers = pd.read_csv('data/study/questionnaires.csv')
 pocket_answers = answers[answers['mode'] == 'pocket']
+# same here.. skipping the pocket surveys we filled while testing
+pocket_answers = pocket_answers[pocket_answers['created_at'] >= demo_reco]
 print('\nPocket questionnaires:', len(pocket_answers))
 if len(pocket_answers) > 0:
     print('SUS median:', pocket_answers['sus_score'].median(), '| NASA-TLX median:', pocket_answers['tlx_score'].median())
